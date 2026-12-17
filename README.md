@@ -1,0 +1,56 @@
+# Claude skills for omics core facilities
+
+Two skills that teach Claude to turn a project folder of mass spectrometry results into a
+client report: an R script that regenerates everything, figures, a PDF report and a
+results workbook, with an expert style review and a numeric audit before handover.
+
+| Skill | Use it for |
+|---|---|
+| [`proteomics-report`](skills/proteomics-report) | DIA or DDA proteomics (Spectronaut, DIA-NN, FragPipe, MaxQuant, Proteome Discoverer), including IP, AP-MS, BioID and TurboID, and pathway enrichment |
+| [`metabolomics-report`](skills/metabolomics-report) | Targeted metabolomics and small molecule LC-MS/MS results in Excel |
+
+## Install
+
+**Claude apps.** Download a ZIP from [`packages/`](packages), then in Claude go to
+Customize > Skills, click "+", choose to create a skill, and upload the ZIP. Code execution
+and file creation must be turned on
+([instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
+
+**Claude Code.** Copy a skill folder into your personal skills folder
+([documentation](https://code.claude.com/docs/en/skills)):
+
+```bash
+cp -r skills/proteomics-report skills/metabolomics-report ~/.claude/skills/
+```
+
+## Set up once
+
+Fill in `references/facility_profile.md` in each skill before the first report: facility
+name, analyst, supervisor, contributions wording, folders and house rules. Anything left
+empty, Claude asks for; it is told never to invent it.
+
+## Use
+
+Point Claude at a project folder that holds the results file, the sample sheet and the
+method document, and ask, for example:
+
+> Analyse the proteomics project in this folder and prepare the report.
+
+## Try the worked example
+
+The metabolomics skill includes an example on synthetic data (not from any real study). It
+needs R, LaTeX and Python with `numpy` and `openpyxl`; the R packages are listed in step 3
+of its `SKILL.md`.
+
+```bash
+cd skills/metabolomics-report/assets
+python3 make_example_data.py example_project
+PROJECT_DIR=example_project Rscript example_two_matrix_group_report.R
+```
+
+## Before you rely on a report
+
+AI can make mistakes. The skills build in checks, but a qualified person must review every
+analysis, number, reference and sentence before a report is sent out. The default
+thresholds and rules reflect one way of working; edit them to match your own practice. Do
+not upload patient identifiable or confidential data unless your institution allows it.

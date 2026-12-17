@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.Rhistory
+.RData
+example_project/
+Report_output/
