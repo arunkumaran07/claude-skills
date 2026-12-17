@@ -54,3 +54,7 @@ AI can make mistakes. The skills build in checks, but a qualified person must re
 analysis, number, reference and sentence before a report is sent out. The default
 thresholds and rules reflect one way of working; edit them to match your own practice. Do
 not upload patient identifiable or confidential data unless your institution allows it.
+
+## License
+
+[MIT](LICENSE)
