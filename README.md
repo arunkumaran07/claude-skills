@@ -11,12 +11,26 @@ results workbook, with an expert style review and a numeric audit before handove
 
 ## Install
 
-**Claude apps.** Download a ZIP from [`packages/`](packages), then in Claude go to
-Customize > Skills, click "+", choose to create a skill, and upload the ZIP. Code execution
-and file creation must be turned on
-([instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
+### Claude apps
 
-**Claude Code.** Copy a skill folder into your personal skills folder
+**1. Download the ready-to-upload ZIP** for the skill you want:
+
+- [proteomics-report.zip](https://github.com/arunkumaran07/claude-skills/raw/main/packages/proteomics-report.zip)
+- [metabolomics-report.zip](https://github.com/arunkumaran07/claude-skills/raw/main/packages/metabolomics-report.zip)
+
+> **Do not use GitHub's green Code > Download ZIP button for this.** That file wraps the
+> whole repository in one folder, and Claude rejects an upload when the folder name does
+> not match the skill name.
+
+**2. Upload it without unzipping it.** In Claude, click Plugins in the sidebar, then Add >
+Upload plugin, and choose the ZIP. If your sidebar shows Customize instead, go to
+Customize > Skills, click "+", then Create skill > Upload a skill
+([official instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
+Upload each skill separately. Code execution and file creation must be turned on.
+
+### Claude Code
+
+Copy a skill folder into your personal skills folder
 ([documentation](https://code.claude.com/docs/en/skills)):
 
 ```bash
