@@ -32,6 +32,9 @@ The cover (Summary of Findings, AI disclosure, footer) does not change.
   A statement from the literature carries a PubMed verified reference.
 
 ## 3. Results
+- Write for biologists: the finding in words, fold changes as "2.3 fold higher", no
+  test names, P or q values or log2 values in sentences (they go in Methods, legends and
+  tables). See "Statistics in plain words" in `plain_language_guide.md`.
 - Subsection headings state the finding, not the method: "Plasma arginine is lower in
   group B than in group A", not "Group comparison".
 - The first Results subsection opens with the cohort or design in numbers: samples and
@@ -49,6 +52,7 @@ The cover (Summary of Findings, AI disclosure, footer) does not change.
   homogenate".
 
 ## 4. Methods
+Methods is the one place for the statistical detail, so the Results can stay plain.
 Subsections with short noun headings (Chemicals, Sample preparation, LC-MS/MS,
 Quantification, Statistical analysis, Empty, zero and below LLOQ values). Software and versions named in the
 sentence that uses them. The statistical analysis paragraph follows this form:

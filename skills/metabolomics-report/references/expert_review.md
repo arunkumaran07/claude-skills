@@ -69,7 +69,8 @@ Check and answer each point.
    or correctly left out with the reason stated?
 6. Standing Limitations complete for this design?
 7. Style: `writing_style.md` followed, Key Points and Plain Language Summary present
-   and understandable to a non specialist.
+   and understandable to a non specialist; Results read as findings for biologists, with
+   test names, P and q values and model details kept to Methods, legends and tables.
 
 ## C. When clinical data are available
 Add analyses only when the columns exist and the numbers allow.
@@ -119,7 +120,7 @@ VERDICT: APPROVE | REVISE | STOP          (review 2: READY | REVISE | NOT READY)
 Data type and experiment type: <what it is, and whether it was handled accordingly>
 MUST (blocking)
 | # | Issue | Evidence (file, table or number) | Required change |
-SHOULD (improves the report)
+SHOULD (improves the report; five at most, the most useful first)
 | # | Suggestion | Reason |
 New analyses or figures: <clinical, machine learning, figure types; each with the data
   it needs and why it serves the aim; or "none needed" with the reason>
@@ -131,8 +132,12 @@ units or full confounding) and the user must decide.
 
 ## The builder's response
 - Apply every MUST, or decline it with evidence from the data or one of the lab's standing
-  rules, and record the reason. Apply SHOULD items that serve the aim.
-- After a REVISE, send the revised plan or report back once. At most two rounds per
+  rules, and record the reason. Apply SHOULD items that serve the aim. Wording, style and
+  formatting are not review items: the audit and the gate cover them, and fixing each one
+  starts another round.
+- After a REVISE, send the revised plan or report back once, to a fresh agent given the
+  first review and the changes made: it checks those items and what changed, and does
+  not start a new review of everything. At most two rounds per
   review; whatever is still open goes to ASSUMPTIONS_AND_OPEN_QUESTIONS.md under "Expert
   review: open items" and into the final message.
 - Unattended: a STOP at review 1 is handled like a failed sanity check (memo to the user, no

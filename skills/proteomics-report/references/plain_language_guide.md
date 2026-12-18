@@ -1,8 +1,8 @@
 # Plain language guide for lab reports
 
 ## Who reads the report
-Scientists: principal investigators, clinicians, postdocs and students in biology and
-medicine, and the lab director. They know what a protein, peptide, gene, enzyme,
+Mostly biologists: principal investigators, clinicians, postdocs and students in biology
+and medicine, and the lab director. They know what a protein, peptide, gene, enzyme,
 antibody, cell, tissue, plasma, serum, metabolite and amino acid are, and what a mean,
 standard deviation and P value are. They are not specialists in mass spectrometry,
 proteomics, metabolomics, statistics or bioinformatics, and they will not know every term
@@ -26,6 +26,32 @@ those fields use.
 7. Keep sentences short (about 25 words or fewer) and one idea per sentence.
 8. The rules on dashes, positives only in Summary and Conclusions, and caveats in Standing
    Limitations still apply.
+
+## Statistics in plain words
+Most readers are biologists and do not want statistics jargon. The text says what was
+found; how it was tested goes in Methods, figure legends, tables and the workbook. The
+Summary of Findings, Key Points, Plain Language Summary and Conclusions carry no
+statistics terms at all (the report gate checks this). In Results, at most one statistic
+per finding, in brackets after it.
+
+| Instead of this in the text | Write | The technical form goes in |
+|---|---|---|
+| log2FC = 1.2; logFC | "2.3 fold higher" | Volcano axis, tables, workbook |
+| q < 0.05, FDR, BH adjusted P | "significant" (the threshold is stated once in Methods) | Methods, legends, workbook |
+| P = 0.003 | Leave it out of the sentence | Tables, legends, workbook |
+| limma, moderated t test, ANOVA, Tukey, Kruskal Wallis, mixed model | "We compared X with Y" | Methods |
+| Nominal (P < 0.05 before adjustment) | "a weaker trend that did not pass the threshold" (Results only) | Tables, workbook |
+| Imputation, imputed | "empty values were filled in for this analysis only" (Methods), or leave out | Methods |
+| PCA, t-SNE | "a map of overall similarity between samples" | Figure legend names the method |
+| AUC = 0.85 | "ranked a case above a control 85% of the time" | Table, legend |
+| Random forest, elastic net, nested cross validation, balanced accuracy, permutation | "a computer classifier assigned 41 of 48 samples to the right group when tested on samples it had not seen, well above chance" | Methods, legend, workbook |
+| CV of pooled QC | "repeat measurements of the same pooled sample varied by 12%" | QC table |
+| SD, CI | Leave out of sentences; give a range in words if needed ("between 0.7 and 0.9") | Tables, legends |
+| ORA, fold enrichment, hypergeometric P | "over-represented: seen 3 times more often than expected" | Methods, enrichment table |
+| SAINT probability, BFDR | "high confidence" | Methods, workbook |
+
+A statistics term that is used in Methods or a legend still goes in Table 1 with its
+plain meaning below.
 
 ## Approved short meanings (copy, adapt to context, keep the meaning)
 

@@ -116,6 +116,13 @@ and keep its structure:
 
 Show the R script to the user (in the Claude apps: SendUserFile with display "render").
 
+The script also writes `Report_output/report_numbers.json` with every headline number the
+text uses (samples, n per group, analytes measured and tested, values below LLOQ, hits
+per contrast), as `{"numbers": {<key>: <value>}, "in_text": [<keys printed in the
+report>]}`. The same objects feed the inline text, so the file and the report cannot
+disagree. The audit in step 7 recomputes these keys independently and
+`scripts/report_gate.py` compares them.
+
 ### 5. Figures
 
 Use the dataviz skill if available. Default set, adapted to the design:
@@ -186,11 +193,18 @@ terms is sent back. Apply all of the following.
   sentences tied to the study question) and ends with "**What it shows.**" (the takeaway
   in plain words, numbers still computed inline). In Methods, every analysis states its
   purpose in one clause before the technical description.
-- **Plain statistics.** Say what a number means the first time it is used: a fold change
-  in words ("1.6 fold lower"), an adjusted P value as the P value corrected for the number
-  of comparisons, a bracket or interval in a figure. Explain a technical term in a few
-  words where it is used ("internal standard (the same compound made with heavy isotopes,
-  added in a known amount to every sample)"), not basic biology or chemistry.
+- **Statistics stay in the background.** Most readers are biologists: write what was
+  found, not how it was tested. In the Summary of Findings, Key Points, Plain Language
+  Summary and Conclusions, use no statistics terms at all (no P, q, FDR, log2, test or
+  model names, imputation, AUC, PCA, t-SNE, cross validation); `scripts/report_gate.py`
+  fails the report if one appears there. In Results, say the finding in words with fold
+  changes as "2.3 fold higher" and "significant" meaning that it passed the threshold
+  stated once in Methods; at most one statistic per finding, in brackets after it. Test
+  names, P and q values, log2 values, model settings and cross validation details go in
+  Methods, figure legends, tables and the workbook. Use the translations in
+  `plain_language_guide.md` ("Statistics in plain words"). Explain a technical term that
+  stays in the text in a few words where it is used ("internal standard (the same
+  compound made with heavy isotopes, added in a known amount to every sample)"), not basic biology or chemistry.
 - **Empty values.** Methods always has a subsection "Empty, zero and below LLOQ values"
   that answers: what an empty cell, a zero or a below LLOQ flag means in the results
   file, how many there are per analyte and group (count them in the script), whether
@@ -245,6 +259,21 @@ Follow `references/audit_checklist.md`. In short:
   item has a response.
 Fix, rebuild, re audit until clean.
 
+**Gate (the definition of done).** Write the audit's own recomputed values, from your
+Python code on the raw Excel and not the R script's, to `Report_output/audit_numbers.json`
+with the same keys as `report_numbers.json`. Then run
+`python3 <skill_dir>/scripts/report_gate.py <output folder> --lab-profile <skill_dir>/references/lab_profile.md`.
+It checks the required files, the analysis and supervision sentences from the lab
+profile, the AI disclosure on page 1, Key Points and Plain Language Summary, that every
+reported number equals its recomputation and appears in the text, that no P value is
+printed as 0 and no dash is used, and that the Summary of Findings, Key Points, Plain
+Language Summary and Conclusions use no statistics terms. The report is ready only when
+the gate exits 0. When it fails, fix the analysis or the text, because the gate encodes
+rules made before this project; never edit the gate, the required wording,
+`audit_numbers.json` or a threshold to make it pass. If it still fails after the fixes you
+can make, deliver the report as needs attention with the gate output listed first. The
+gate does not replace the checklist: most of the audit needs judgement and stays manual.
+
 ### 8. Deliver
 
 - Where outputs go: the output folder pattern of the lab profile (default
@@ -257,6 +286,8 @@ Fix, rebuild, re audit until clean.
   `Report_output/` (`figures/`, the PDF, the results .xlsx, `analysis_plan.md`,
   `EXPERT_REVIEW_plan.md`, `EXPERT_REVIEW_report.md`).
 - Send the PDF (render) and the R script (render) to the chat.
+- Only after `scripts/report_gate.py` exits 0 is the report ready; put its summary line in
+  the final message.
 - Final message: what was produced, key findings in 3 to 5 bullets, decisions made, what
   the expert reviews changed and what stayed open, and
   anything the user must check before sending (missing normalisation data, LLOQs,

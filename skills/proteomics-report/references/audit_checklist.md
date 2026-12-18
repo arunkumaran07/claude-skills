@@ -104,6 +104,11 @@
       unreadable rows of hundreds of sample labels), legends complete, "significant" only for FDR hits.
 - [ ] Figure numbers match the text; legends say whether imputed values were used.
 
+## Gate
+- [ ] `report_numbers.json` (R script) and `audit_numbers.json` (independent Python) hold
+      the same keys; `scripts/report_gate.py` exits 0 and `gate_result.json` is in
+      Report_output.
+
 ## Script
 - [ ] Runs end to end from a clean output folder; ASCII only; client path default.
 
