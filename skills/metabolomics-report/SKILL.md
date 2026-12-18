@@ -1,6 +1,6 @@
 ---
 name: metabolomics-report
-description: Build a client report from a project folder of targeted metabolomics or small molecule LC-MS/MS data (Excel results, Word method, sample sheets), with independent expert review and a numeric audit. Use when the user points to a folder and asks for figures, an R script and a report, or to audit one.
+description: Build a report or start an analysis from a project folder of targeted metabolomics or small molecule LC-MS/MS data (Excel results, Word method, sample sheets), with independent expert review and a numeric audit. Use when the user points to a folder and asks for figures, an R script and a report, or to audit one.
 ---
 
 # Targeted metabolomics project report

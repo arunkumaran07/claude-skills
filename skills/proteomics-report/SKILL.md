@@ -1,6 +1,6 @@
 ---
 name: proteomics-report
-description: Build a client report from a proteomics project folder (DIA or DDA; Spectronaut, DIA-NN, FragPipe, MaxQuant or Proteome Discoverer matrices, annotated xlsx, method docx), including IP, AP-MS, BioID and TurboID interaction experiments (SAINTexpress on spectral counts and intensities, beads only or control subtraction, small study and batch rules), ORA and pathway enrichment, with independent expert review and a numeric audit. Use when the user points to a proteomics folder and asks for analysis, figures, an R script and a report, or to review or audit one.
+description: Build a report or start an analysis from a proteomics project folder (DIA or DDA; Spectronaut, DIA-NN, FragPipe, MaxQuant or Proteome Discoverer matrices, annotated xlsx, method docx), including IP, AP-MS, BioID and TurboID interaction experiments (SAINTexpress on spectral counts and intensities, beads only or control subtraction, small study and batch rules), ORA and pathway enrichment, with independent expert review and a numeric audit. Use when the user points to a proteomics folder and asks for analysis, figures, an R script and a report, or to review or audit one.
 ---
 
 # Proteomics project report
