@@ -1,4 +1,4 @@
-# Writing style for facility reports
+# Writing style for lab reports
 
 Reports are written in the style of a published omics research article, with a plain
 language summary in front for readers outside the field. Follow the patterns below; never copy sentences

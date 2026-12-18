@@ -20,7 +20,7 @@ Run every item. Report the outcome to the user in the final message.
 - [ ] No causal or temporal wording for between group differences.
 - [ ] Methods match the method document (volumes, instrument, column, gradient, software
       versions); only typos fixed.
-- [ ] Contributions: PI sentence, then the facility profile wording; the analyst sentence
+- [ ] Contributions: PI sentence, then the lab profile wording; the analyst sentence
       and the supervision sentence are present word for word.
 - [ ] Key Points (three bullets) and Plain Language Summary (90 to 130 words, no P
       values, no undefined abbreviation) open the body; text follows `writing_style.md`

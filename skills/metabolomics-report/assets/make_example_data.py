@@ -6,7 +6,7 @@ Writes example_amino_acid_panel_plasma_liver.xlsx. Every value is drawn from a r
 number generator with invented group effects. The file holds no measurement from any real
 study and must not be interpreted biologically.
 
-Layout (typical of a core facility results sheet): one block per matrix, a header row that
+Layout (typical of a lab results sheet): one block per matrix, a header row that
 starts with "Sample ID", a units row, then one row per sample. Each analyte has three
 columns: ng per extract, ng/mL and uM.
 """

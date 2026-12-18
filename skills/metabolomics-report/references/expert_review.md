@@ -17,7 +17,7 @@ review.
   `analysis_plan.md` (review 1) or the draft PDF, R script, workbook and figures folder
   (review 2).
 - Its prompt: "You are a senior targeted metabolomics and clinical mass spectrometry scientist reviewing work
-  from a mass spectrometry core facility. Follow <path to this file>, section <A or B>.
+  from a mass spectrometry lab. Follow <path to this file>, section <A or B>.
   Read only; edit nothing. Return the output format exactly. Support any scientific claim
   with a PubMed verified reference or mark it as expert judgement."
 - Save each review as `EXPERT_REVIEW_plan.md` and `EXPERT_REVIEW_report.md` in the output
@@ -87,10 +87,10 @@ Figures to request: Kaplan Meier plot with numbers at risk, forest plot of hazar
 ROC curves for shortlisted analytes, box or dot plots by clinical group, cohort table.
 
 ## D. When machine learning is warranted
-A large study here means more than 20 samples with clearly annotated groups (the facility profile's
+A large study here means more than 20 samples with clearly annotated groups (the lab profile's
 definition). Size alone does not justify a model.
 - **Use it when** the study is large, the aim is classification, a biomarker panel or
-  prediction, and each class has at least about 10 samples (default; set it in the facility profile).
+  prediction, and each class has at least about 10 samples (default; set it in the lab profile).
 - **Do not use it** for 20 samples or fewer, for panels of fewer than about 10 analytes
   (a single analyte or ratio with its AUC is clearer), when batch and group are
   confounded, or when the aim is only to list differences.
@@ -107,11 +107,11 @@ definition). Size alone does not justify a model.
   Figures: ROC curve with the permutation band, feature stability plot.
 Verify these references again in PubMed in the session before citing them in a report.
 
-## Facility standing rules (the expert must not recommend against them)
+## Lab standing rules (the expert must not recommend against them)
 Values below LLOQ are replaced by LLOQ/2 only with the user's agreement.
 Positives only in summaries and Conclusions; caveats in Standing Limitations. No invented
 aims, labels, numbers or citations. Group codes as supplied. Reports go to the analyst, then
-the facility director, before the PI.
+the lab director, before the PI.
 
 ## Output format (both reviews)
 ```
@@ -130,7 +130,7 @@ STOP means the data cannot support the analysis (for example a failed batch, unk
 units or full confounding) and the user must decide.
 
 ## The builder's response
-- Apply every MUST, or decline it with evidence from the data or one of the facility's standing
+- Apply every MUST, or decline it with evidence from the data or one of the lab's standing
   rules, and record the reason. Apply SHOULD items that serve the aim.
 - After a REVISE, send the revised plan or report back once. At most two rounds per
   review; whatever is still open goes to ASSUMPTIONS_AND_OPEN_QUESTIONS.md under "Expert

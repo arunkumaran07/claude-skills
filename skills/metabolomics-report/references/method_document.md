@@ -1,16 +1,16 @@
-# Method documents and facility method forms
+# Method documents and lab method forms
 
 ## Where they come from
-The method document is a .docx (or text file) in the project folder or, if the facility
-profile names one, a file from the facility's method library. A method library is read
+The method document is a .docx (or text file) in the project folder or, if the lab
+profile names one, a file from the lab's method library. A method library is read
 only: copy the one file needed, never edit or move anything there. When the project
 folder has no method document, look in the library by investigator name and the latest
 date on or before the data date, and report which file was used and how well it matched.
 If no method document can be found, ask (unattended: the project waits for it).
 
 ## Layout of a method form
-Many facilities collect methods on a form: a Word table of two columns, field | value,
-sometimes followed by a list of every instrument, LC system and column the facility owns.
+Many labs collect methods on a form: a Word table of two columns, field | value,
+sometimes followed by a list of every instrument, LC system and column the lab owns.
 Run `scripts/parse_mm_form.py <form.docx>` and read all of it. Typical fields: sample
 names, date, investigator name, PI or company name, acknowledgment, the preparation steps
 (lysis, reduction, alkylation, digestion, elution, desalting, drying, resuspension), mass
@@ -26,7 +26,7 @@ with a second block for the library runs.
    institution as written when the row gives one. It is the PI line on the cover and the
    PI sentence in Contributions. If the row is empty, ask (or, unattended, list it as an
    open item and use the PI part of the project folder name).
-3. **Contributions** use the wording in `facility_profile.md`, word for word, in this
+3. **Contributions** use the wording in `lab_profile.md`, word for word, in this
    order:
    - "The principal investigator of this project is Dr. <PI>." (from the PI row)
    - "Samples were provided by <Investigator Name>." (when the investigator is not the PI)
@@ -35,14 +35,14 @@ with a second block for the library runs.
    Only the sentence on sample preparation and measurement may change, and only on
    evidence: when the acknowledgment row or the method document names other people or
    another site (for example samples digested in the client's laboratory), write that for
-   the part it covers and keep the facility staff for the rest. The analyst sentence and
+   the part it covers and keep the lab staff for the rest. The analyst sentence and
    the supervision sentence are always present, word for word. If the profile is empty,
    ask; never invent names.
 4. **Sample names** in the form are the client's names: cross check them with the sample
    sheet and the data file names, use them for group labels only where they agree, and
    list any mismatch.
-5. **An options list below the table is not evidence.** A list of the facility's
-   instruments, LC systems and columns says what the facility owns, not what was used.
+5. **An options list below the table is not evidence.** A list of the lab's
+   instruments, LC systems and columns says what the lab owns, not what was used.
    Never take an instrument or column from it.
 6. **Empty rows and placeholders** (instrument, LC system, software, database left blank;
    "XX Da") are filled only from evidence in the data: the search engine export (Proteome

@@ -3,7 +3,7 @@
 ## Page 1: cover (no running header)
 
 Centred block:
-- `<Facility name> Report` (large, bold; the name comes from the facility profile)
+- `<Lab name> Report` (large, bold; the name comes from the lab profile)
 - Report title (huge, bold), e.g. "Arginine Pathway Amino Acids in Mouse Plasma and Liver"
 - PI line, bold: "Dr. <PI name>" (two PIs: "Dr. A and Dr. B")
 - One or two line subtitle naming the method and matrices, e.g.
@@ -13,7 +13,7 @@ Centred block:
 
 Then two unnumbered sections:
 
-**Contributions**: the wording of `facility_profile.md`, in every report (do not reword
+**Contributions**: the wording of `lab_profile.md`, in every report (do not reword
 it): "The principal investigator of this project is Dr. X." followed by the profile's
 three sentences (sample preparation, LC-MS/MS analysis and quantification; statistical
 analysis and report preparation; supervision). Only the first of the three may change,
@@ -80,7 +80,7 @@ Appendix A: sample level concentrations (longtable for long tables)
 - Consistent spelling ("-ize": analyzed, normalized, homogenization).
 - No Methods document as a separate deliverable; the R script is the method record.
 - No change logs or version history in script comments.
-- Times font (mathptmx), 11 pt, 2.2 cm margins, fancyhdr header "<Facility name>"
+- Times font (mathptmx), 11 pt, 2.2 cm margins, fancyhdr header "<Lab name>"
   left and short title right, "Page x of N" footer.
 - Numbers: three significant figures for concentrations, two decimals for fold changes
   and correlations, p and q as "< 0.001" or three decimals.

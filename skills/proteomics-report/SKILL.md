@@ -1,26 +1,26 @@
 ---
 name: proteomics-report
-description: Build a core facility client report from a proteomics project folder (DIA or DDA; Spectronaut, DIA-NN, FragPipe, MaxQuant or Proteome Discoverer matrices, annotated xlsx, method docx), including IP, AP-MS, BioID and TurboID interaction experiments (SAINTexpress on spectral counts and intensities, beads only or control subtraction, small study and batch rules), ORA and pathway enrichment, with independent expert review and a numeric audit. Use when the user points to a proteomics folder and asks for analysis, figures, an R script and a report, or to review or audit one.
+description: Build a client report from a proteomics project folder (DIA or DDA; Spectronaut, DIA-NN, FragPipe, MaxQuant or Proteome Discoverer matrices, annotated xlsx, method docx), including IP, AP-MS, BioID and TurboID interaction experiments (SAINTexpress on spectral counts and intensities, beads only or control subtraction, small study and batch rules), ORA and pathway enrichment, with independent expert review and a numeric audit. Use when the user points to a proteomics folder and asks for analysis, figures, an R script and a report, or to review or audit one.
 ---
 
-# Proteomics project report (core facility)
+# Proteomics project report
 
 Turn a proteomics project folder into, saved back in that folder:
 1. One R script that reads the raw files and regenerates everything
 2. Figures (PNG 300 dpi + vector PDF)
-3. A PDF report whose first page is identical in every facility report (see
+3. A PDF report whose first page is identical in every lab report (see
    `references/report_format.md`), plus a supplementary tables workbook with a README sheet
 
-then audit everything before handover. Read `references/facility_profile.md` first: it
-names the facility, the analyst, the supervisor who reviews reports, the Contributions
+then audit everything before handover. Read `references/lab_profile.md` first: it
+names the lab, the analyst, the supervisor who reviews reports, the Contributions
 wording, the folders and the house rules. If it has not been filled in, ask the user for
 the missing fields once (unattended: list them as open items); never invent them. Reports
-go to the analyst, then the facility director, then the PI; the agent never sends a
+go to the analyst, then the lab director, then the PI; the agent never sends a
 report to a client. Targeted metabolomics folders use the metabolomics-report skill
 instead.
 
 Read `references/lessons_from_review.md` before designing anything: it lists errors
-that are common in core facility proteomics reports. Every one of them must be
+that are common in lab proteomics reports. Every one of them must be
 prevented by design, not caught at the end. Also read `references/plain_language_guide.md`
 (who the readers are and the approved meanings of technical terms) before writing any
 text, and `references/enrichment_analysis.md` before any enrichment. For IP, AP-MS, BioID
@@ -61,10 +61,10 @@ the analysis plan and the draft report, and the report is revised from that revi
   document; `analysis_decision_guide.md` section 1a) and experiment type (whole proteome
   group comparison, or interaction experiment with baits and controls; section 1b).
 - Method document: a .docx in the project folder, or (if none) a file from the method
-  library named in the facility profile, found by investigator name and date. Facility
+  library named in the lab profile, found by investigator name and date. Lab
   method forms are often two column Word tables: run `scripts/parse_mm_form.py` and
   follow `references/method_document.md` (convert rows to paragraphs, PI from the PI row,
-  Contributions in the facility profile wording, never copy an options list or a default
+  Contributions in the lab profile wording, never copy an options list or a default
   row that the data contradict).
 - Dump method and metadata documents (pandoc / python-docx). Record: species, matrix
   (plasma vs serum: use the tube actually used, consistently), sample prep, LC gradient,
@@ -72,7 +72,7 @@ the analysis plan and the draft report, and the report is revised from that revi
   FASTA, q value cut offs, match between runs (DDA), and the normalization setting. If
   the normalization setting is not stated, it goes on the list of questions: a global
   shift cannot be interpreted without it.
-- If the facility profile lists earlier pipelines or scripts, reuse ideas and code from
+- If the lab profile lists earlier pipelines or scripts, reuse ideas and code from
   them only after checking `references/lessons_from_review.md` (the gene symbol merging
   bug described there is common in older scripts).
 
@@ -80,7 +80,7 @@ the analysis plan and the draft report, and the report is revised from that revi
 Map the study onto `references/analysis_decision_guide.md`. Decide for every variable
 whether it varies within subject (timepoint, treatment day, region) or only between
 subjects (diagnosis, disease status, genotype, sex): that decides the model.
-Normal group rule (facility profile): whenever a normal or control group exists (healthy
+Normal group rule (lab profile): whenever a normal or control group exists (healthy
 tissue, wild type, untreated), compare every other group with it; the project's
 named group against normal is the primary comparison unless told otherwise
 (`analysis_decision_guide.md` section 5).
@@ -94,7 +94,7 @@ which control matches which bait, the bait gene, the labeling time and biotin us
 (proximity labeling), whether replicates are biological or technical, expected partners
 the PI wants checked, the confidence threshold if the PI has one, whether this is a
 single bait pilot or part of a larger bait set, the batches the samples were processed
-in, and which SAINTexpress build is to be used (the standard one, or a facility
+in, and which SAINTexpress build is to be used (the standard one, or a lab
 modified build and where it is).
 Never invent clinical meanings, covariates, settings, aims or method rationales.
 
@@ -170,7 +170,7 @@ body opens with `\section*{Key Points}` (three bullets) and
 `\section*{Plain Language Summary}` (one paragraph for readers outside the field).
 
 **Contributions (required wording).** After the PI sentence, print the three sentences of
-the facility profile word for word: sample preparation and measurement; data analysis and
+the lab profile word for word: sample preparation and measurement; data analysis and
 report preparation; supervision. Only the first may change, and only when the method
 document names other people or another site for preparation or MS analysis
 (`method_document.md` rule 3). The analyst sentence is in every report. One number per concept
@@ -197,7 +197,7 @@ count, LFQ, protein group, FDR, q value, imputation, bait, beads only control, S
 BFDR, ORA, background, GO, Reactome, fold enrichment ...) is explained in a short phrase
 at first use and listed in Table 1, using the meanings in
 `references/plain_language_guide.md` so every report uses the same words. The
-facility director reads every report this way; a report full of undefined terms is sent back.
+lab director reads every report this way; a report full of undefined terms is sent back.
 Apply all of the following.
 
 - **Aim first.** Open the Study Overview with the aim in the PI's terms, then why each
@@ -304,7 +304,7 @@ check: Key Points and Plain Language Summary are present and the text follows
 a response. Fix, rebuild, re audit.
 
 ### 8. Deliver
-Where outputs go: the output folder pattern of the facility profile (default
+Where outputs go: the output folder pattern of the lab profile (default
 `<project folder>/Report_<YYYYMMDD>/`). Never write into an input folder the profile
 marks read only, and never create test files. If the user or a scheduled task names
 another output folder, use that.
@@ -315,4 +315,4 @@ supplementary .xlsx, `analysis_plan.md`, `EXPERT_REVIEW_plan.md`, `EXPERT_REVIEW
 Send PDF and script (render). Final message: what was produced, 3 to 5 key findings,
 decisions made, what the expert reviews changed and what stayed open, open items
 (normalization setting, QC CVs, covariates, for interaction experiments the control
-matching and the threshold used, facility director review).
+matching and the threshold used, lab director review).

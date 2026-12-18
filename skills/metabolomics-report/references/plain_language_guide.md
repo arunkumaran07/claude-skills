@@ -1,8 +1,8 @@
-# Plain language guide for facility reports
+# Plain language guide for lab reports
 
 ## Who reads the report
 Scientists: principal investigators, clinicians, postdocs and students in biology and
-medicine, and the facility director. They know what a protein, peptide, gene, enzyme,
+medicine, and the lab director. They know what a protein, peptide, gene, enzyme,
 antibody, cell, tissue, plasma, serum, metabolite and amino acid are, and what a mean,
 standard deviation and P value are. They are not specialists in mass spectrometry,
 proteomics, metabolomics, statistics or bioinformatics, and they will not know every term

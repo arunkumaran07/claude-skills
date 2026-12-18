@@ -87,7 +87,7 @@
 - [ ] Subject-level conclusions rest on subject-level inference.
 - [ ] Exploratory analyses labelled exploratory; primary analysis named.
 - [ ] Methods match the method document; search settings stated or listed as open items.
-- [ ] Contributions: PI sentence, then the facility profile wording; the analyst sentence
+- [ ] Contributions: PI sentence, then the lab profile wording; the analyst sentence
       and the supervision sentence are present word for word.
 - [ ] Key Points (three bullets) and Plain Language Summary (90 to 130 words, no P or q
       values, no undefined abbreviation) open the body; text follows `writing_style.md`

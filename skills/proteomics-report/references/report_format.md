@@ -1,18 +1,18 @@
 # Report format (proteomics)
 
-The first page is identical to the facility's metabolomics reports. Build it with
+The first page is identical to the lab's metabolomics reports. Build it with
 `assets/report_shell.R` (`render_report()`), never by hand.
 
 ## Page 1: cover (no running header)
 Centred block:
-- `<Facility name> Report` (large, bold; the name comes from the facility profile)
+- `<Lab name> Report` (large, bold; the name comes from the lab profile)
 - Report title (huge, bold), e.g. "Plasma Proteome of Treated and Untreated Mice"
 - PI line, bold: "Dr. <PI>" or "Dr. A and Dr. B"
 - One or two line subtitle: method and samples, e.g. "DIA LC-MS/MS of depleted plasma:
   proteomes of ..."
 - Thin horizontal rule
 
-**Contributions**: the wording of `facility_profile.md`, in every report (do not reword
+**Contributions**: the wording of `lab_profile.md`, in every report (do not reword
 it): "The principal investigator of this project is Dr. X." followed by the profile's
 three sentences (sample preparation and MS analysis; data analysis and report
 preparation; supervision). Only the sentence on sample preparation and MS analysis may
@@ -86,7 +86,7 @@ table, with full protein group strings and accessions.
 - "-ize" spelling; matrix named consistently (plasma or serum, as collected).
 - No separate Methods document; the R script is the method record. No change logs in
   script comments.
-- Times font, 11 pt, 2.2 cm margins, "<Facility name>" header left, short title right,
+- Times font, 11 pt, 2.2 cm margins, "<Lab name>" header left, short title right,
   "Page x of N" footer (all in the shell).
 - Numbers: log2FC two decimals, p and q as "< 0.001" or three decimals, percentages one
   decimal.

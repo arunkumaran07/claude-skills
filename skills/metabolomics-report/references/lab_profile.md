@@ -1,15 +1,15 @@
-# Facility profile (fill this in once before the first report)
+# Lab profile (fill this in once before the first report)
 
-The skill reads this file first. Every rule in the skill that says "facility profile"
+The skill reads this file first. Every rule in the skill that says "lab profile"
 takes its value from here. Leave a field empty and the skill asks for it (or, in an
 unattended run, lists it as an open item); it never invents a value.
 
 ## Who and where
-- Facility name (cover heading "<Facility name> Report" and running header):
+- Lab name (cover heading "<Lab name> Report" and running header):
 - Institution:
 - Analyst (data analysis and report preparation), with title:
 - Supervisor or scientific director who reviews reports before they go out:
-- Review chain (default): analyst, then facility director, then the PI. Reports are never
+- Review chain (default): analyst, then lab director, then the PI. Reports are never
   sent to a client or PI by the agent.
 
 ## Contributions paragraph (printed on the cover of every report)

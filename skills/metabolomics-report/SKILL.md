@@ -1,22 +1,22 @@
 ---
 name: metabolomics-report
-description: Build a core facility client report from a project folder of targeted metabolomics or small molecule LC-MS/MS data (Excel results, Word method, sample sheets), with independent expert review and a numeric audit. Use when the user points to a folder and asks for figures, an R script and a report, or to audit one.
+description: Build a client report from a project folder of targeted metabolomics or small molecule LC-MS/MS data (Excel results, Word method, sample sheets), with independent expert review and a numeric audit. Use when the user points to a folder and asks for figures, an R script and a report, or to audit one.
 ---
 
-# Targeted metabolomics project report (core facility)
+# Targeted metabolomics project report
 
 Turn a client project folder (quantified LC-MS/MS data in Excel, a Word method document,
 optional sample metadata) into three deliverables saved back in that folder:
 
 1. One self contained R script that reads the raw files and regenerates everything
 2. Figures (PNG at 300 dpi and vector PDF)
-3. A PDF report in the facility format, plus a results workbook (.xlsx)
+3. A PDF report in the lab format, plus a results workbook (.xlsx)
 
-Then audit everything before handing over. Read `references/facility_profile.md` first:
-it names the facility, the analyst, the supervisor who reviews reports, the Contributions
+Then audit everything before handing over. Read `references/lab_profile.md` first:
+it names the lab, the analyst, the supervisor who reviews reports, the Contributions
 wording, the folders and the house rules. If it has not been filled in, ask the user for
 the missing fields once (unattended: list them as open items); never invent them. Reports
-go to the analyst, then the facility director, then the PI; the agent never sends a
+go to the analyst, then the lab director, then the PI; the agent never sends a
 report to a client.
 
 Read `references/writing_style.md` before writing report text (a publication style for
@@ -34,11 +34,11 @@ Track these as tasks so progress is visible.
   recursive, then stage the data and method files with `device_stage_files`; on a local
   machine read the folder directly). Do not edit the originals.
 - Method document: the .docx in the project folder (or the method library named in the
-  facility profile, if it holds metabolomics methods). If there is none, ask (unattended:
+  lab profile, if it holds metabolomics methods). If there is none, ask (unattended:
   stop and report the project as waiting for its method file). If the document is a
-  facility method form (a two column Word table), run `scripts/parse_mm_form.py` and
+  lab method form (a two column Word table), run `scripts/parse_mm_form.py` and
   follow `references/method_document.md`: convert rows to paragraphs, PI from the PI row,
-  Contributions in the facility profile wording, never copy an options list below the
+  Contributions in the lab profile wording, never copy an options list below the
   table.
 - Run `scripts/inspect_folder.py <staged dir>` to dump every Excel sheet (all rows, merged
   header rows included) and the text of every .docx. Read the whole dump.
@@ -97,7 +97,7 @@ build fails. Add r-cran-lme4 / r-cran-emmeans for mixed models when the design n
 
 Start from `assets/example_two_matrix_group_report.R` (a worked example on synthetic data:
 an amino acid panel in two matrices from the same animals, four groups). To see it run,
-create its input with `assets/make_example_data.py`. Replace its placeholders (facility
+create its input with `assets/make_example_data.py`. Replace its placeholders (lab
 name, PI, Contributions, Methods values, file names), rewrite the text for the real study,
 and keep its structure:
 
@@ -112,7 +112,7 @@ and keep its structure:
   `\textdegree{}`, non ASCII letters via `"\u00f6"` escapes. This avoids encoding damage
   on Windows R.
 - Copy figure PDFs into a temp build directory and knit there (paths with spaces such as
-  `C:/Core Facility/Projects/...` break LaTeX includes).
+  `C:/Lab/Projects/...` break LaTeX includes).
 
 Show the R script to the user (in the Claude apps: SendUserFile with display "render").
 
@@ -141,7 +141,7 @@ lettered legends. The body opens with `\section*{Key Points}` (three bullets) an
 `\section*{Plain Language Summary}` (one paragraph for readers outside the field).
 
 **Contributions (required wording).** After the PI sentence, print the three sentences of
-the facility profile word for word: sample preparation, LC-MS/MS analysis and
+the lab profile word for word: sample preparation, LC-MS/MS analysis and
 quantification; statistical analysis and report preparation; supervision. Only the first
 may change, and only when the method document names other people or another site
 (`method_document.md` rule 3). The analyst sentence is in every report.
@@ -167,7 +167,7 @@ bioinformatics, so every such term (LC-MS/MS, MRM, transition, internal standard
 calibration curve, LLOQ, ULOQ, matrix effect, derivatization, peak area ratio, retention
 time, QC sample, CV, adjusted P, fold change, PCA, AUC ...) is explained in a short phrase
 at first use and listed in Table 1, using the meanings in the guide so every report
-uses the same words. The facility director reads every report this way; a report full of undefined
+uses the same words. The lab director reads every report this way; a report full of undefined
 terms is sent back. Apply all of the following.
 
 - **Aim first.** Open the Study Overview with the aim in the PI's terms, then why each
@@ -247,7 +247,7 @@ Fix, rebuild, re audit until clean.
 
 ### 8. Deliver
 
-- Where outputs go: the output folder pattern of the facility profile (default
+- Where outputs go: the output folder pattern of the lab profile (default
   `<project folder>/Report_<YYYYMMDD>/`). Never write into an input folder the profile
   marks read only, and never create test files. If the user or a scheduled task names
   another output folder, use that.
@@ -260,4 +260,4 @@ Fix, rebuild, re audit until clean.
 - Final message: what was produced, key findings in 3 to 5 bullets, decisions made, what
   the expert reviews changed and what stayed open, and
   anything the user must check before sending (missing normalisation data, LLOQs,
-  provisional results, facility director review).
+  provisional results, lab director review).

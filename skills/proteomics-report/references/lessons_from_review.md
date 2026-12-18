@@ -1,4 +1,4 @@
-# Lessons for core facility proteomics reports
+# Lessons for lab proteomics reports
 
 Each rule describes an error that is easy to make in a client report. Prevent them by design, not by catching them at the end.
 
@@ -42,7 +42,7 @@ Each rule describes an error that is easy to make in a client report. Prevent th
    (for example at least 70% valid in at least one group), compute one tested set, and
    quote that number everywhere.
 10. Missingness is informative. Test on measured values, and add a detection (presence or
-   absence) analysis for proteins outside the tested set. Impute only as the facility
+   absence) analysis for proteins outside the tested set. Impute only as the lab
    profile allows (default: large DIA data sets only, and then only for PCA, clustering
    and machine learning), and say so in each figure legend.
 11. When pooled QC injections exist, compute technical CVs and show them. Effects smaller

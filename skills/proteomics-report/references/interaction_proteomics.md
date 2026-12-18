@@ -60,7 +60,7 @@ and Standing Limitations.
   quantified in at least two replicates of the condition.
 
 ## 3. Background subtraction (the core analysis)
-**No imputation (facility rule).** Interaction experiments are small DDA data sets: never
+**No imputation (lab rule).** Interaction experiments are small DDA data sets: never
 impute empty values, in baits or in controls, for any test, figure or ranking. An empty
 value means "not detected" and is used only as that. Empty cells stay empty in the
 matrix, in every figure and in every supplementary table. Do not fill them by a rule
@@ -227,7 +227,7 @@ over batches. Apply all of these rules.
 sequences from the search parameters. The database must cover the organism's protein
 coding genes. For an organism whose reviewed (Swiss-Prot) set is much smaller than its
 gene count, the search must use the full UniProt reference proteome (Swiss-Prot plus
-TrEMBL, with or without isoforms as the facility does), not the reviewed entries alone,
+TrEMBL, with or without isoforms as the lab does), not the reviewed entries alone,
 which can miss a large part of the proteome.
 Compare the number of sequences searched with the organism's reference proteome on
 UniProt (look it up in the session, never from memory). If the searched set is clearly
@@ -256,7 +256,7 @@ replicates), without claiming results they would give.
   correlation, clustering and PCA figures.
 - Nothing is filled in to make the correction possible. ComBat needs a value in every
   sample, so it is fitted on the proteins quantified in every sample. Proteins with empty
-  values are left uncorrected unless the facility has its own documented method for them;
+  values are left uncorrected unless the lab has its own documented method for them;
   give the numbers corrected and left uncorrected in Methods. ComBat-seq adjusts the
   proteins with counts in every batch and leaves the others unchanged; report that
   number too.
@@ -294,9 +294,9 @@ replicates), without claiming results they would give.
   with the bait barely stand out; a low baseline makes them stand out strongly.
 - Input: the normalized (and, when batches are balanced, batch corrected) intensities on
   the linear scale; an empty value is left out of that sample's input, never filled.
-- A facility may run a modified build of SAINTexpress-int (for example a different
+- A lab may run a modified build of SAINTexpress-int (for example a different
   baseline for missing intensities or a different minimum separation between the
-  interaction and background distributions). Use it only when the facility supplies the
+  interaction and background distributions). Use it only when the lab supplies the
   build, or its source, in a form that runs where the analysis runs. Then: name it "a
   modified build of SAINTexpress <version>" in Methods with each change listed, state in
   Standing Limitations whether it has been benchmarked on a data set with known

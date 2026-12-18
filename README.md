@@ -1,4 +1,4 @@
-# Claude skills for omics core facilities
+# Claude skills for omics labs
 
 Two skills that teach Claude to turn a project folder of mass spectrometry results into a
 comprehensive report that can be adopted for a manuscript draft: an R script that regenerates everything, figures, a PDF report and a
@@ -39,7 +39,7 @@ cp -r skills/proteomics-report skills/metabolomics-report ~/.claude/skills/
 
 ## Set up once
 
-Fill in `references/facility_profile.md` in each skill before the first report: facility
+Fill in `references/lab_profile.md` in each skill before the first report: lab
 name, analyst, supervisor, contributions wording, folders and house rules. Anything left
 empty, Claude asks for; it is told never to invent it.
 

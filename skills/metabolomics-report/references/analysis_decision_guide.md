@@ -51,6 +51,6 @@ minimum numbers.
 
 ## Machine learning (large studies only, exploratory)
 Considered only when the study has more than 20 samples with clearly annotated groups
-(the facility profile's definition of a large study), the panel has about 10 analytes or more, and the
+(the lab profile's definition of a large study), the panel has about 10 analytes or more, and the
 aim is classification, a biomarker panel or prediction. Rules and references:
 `expert_review.md` section D. The expert reviewer confirms the decision either way.

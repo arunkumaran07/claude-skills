@@ -1,13 +1,13 @@
 ## =============================================================================
 ## Report shell: cover page, contents page and PDF rendering
 ## Shared by the metabolomics and proteomics reports so that every report opens
-## with the same first page ("<Facility name> Report" heading, title,
+## with the same first page ("<Lab name> Report" heading, title,
 ## PI line, method subtitle, Contributions, Summary of Findings, AI disclosure,
 ## footer lines).
 ##
 ## Usage inside a project script (after the analysis has created its objects):
 ##   source("report_shell.R")
-##   cover <- list(facility = "Your Core Facility", title = "...", pi = "Dr. A and Dr. B", subtitle = "...",
+##   cover <- list(lab = "Your Lab", title = "...", pi = "Dr. A and Dr. B", subtitle = "...",
 ##                 contributions = "...", summary = "...",
 ##                 materials = "48 plasma samples | 24 subjects | 1,850 protein groups (1,200 tested)",
 ##                 dataset = "<data file name without extension>",
@@ -23,8 +23,8 @@ ai_disclosure_default <-
   "AI was used in preparation of this document. AI may make mistakes."
 latex_escape <- function(x) gsub("([&%$#_{}])", "\\\\\\1", x)
 
-header_tex <- function(header_right, facility = "Core Facility") {
-  gsub("@@FACILITY@@", latex_escape(facility), fixed = TRUE, x = paste0(r"---[
+header_tex <- function(header_right, lab = "Lab") {
+  gsub("@@LAB@@", latex_escape(lab), fixed = TRUE, x = paste0(r"---[
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
 \usepackage{textcomp}
@@ -48,7 +48,7 @@ header_tex <- function(header_right, facility = "Core Facility") {
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.3pt}
-\lhead{\small @@FACILITY@@}
+\lhead{\small @@LAB@@}
 \cfoot{\small Page \thepage\ of \pageref*{LastPage}}
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
@@ -63,10 +63,10 @@ header_tex <- function(header_right, facility = "Core Facility") {
 
 cover_rmd <- function(cover) {
   generated <- format(Sys.time(), "%Y-%m-%d %H:%M")
-  gsub("@@FACILITY@@", latex_escape(cover$facility %||% "Core Facility"), fixed = TRUE, x = paste0(r"---[
+  gsub("@@LAB@@", latex_escape(cover$lab %||% "Lab"), fixed = TRUE, x = paste0(r"---[
 \thispagestyle{empty}
 \begin{center}
-{\Large\bfseries @@FACILITY@@ Report\par}\vspace{6pt}
+{\Large\bfseries @@LAB@@ Report\par}\vspace{6pt}
 {\huge\bfseries ]---", latex_escape(cover$title), r"---[\par}\vspace{6pt}
 {\Large\bfseries ]---", latex_escape(cover$pi), r"---[\par}\vspace{16pt}
 \begin{minipage}{0.9\textwidth}\centering\large
@@ -112,7 +112,7 @@ render_report <- function(cover, body, figures = character(0), out_dir, out_file
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   # copy figures next to the Rmd: LaTeX cannot include paths with spaces
   if (length(figures)) invisible(file.copy(figures, build_dir, overwrite = TRUE))
-  writeLines(header_tex(cover$header_right %||% cover$title, cover$facility %||% "Core Facility"),
+  writeLines(header_tex(cover$header_right %||% cover$title, cover$lab %||% "Lab"),
              file.path(build_dir, "header.tex"))
   yaml <- paste0(
 "---

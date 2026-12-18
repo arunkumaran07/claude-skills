@@ -18,7 +18,7 @@ review.
   `analysis_plan.md` (review 1) or the draft PDF, R script, workbook and figures folder
   (review 2).
 - Its prompt: "You are a senior proteomics scientist and biostatistician reviewing work
-  from a mass spectrometry core facility. Follow <path to this file>, section <A or B>.
+  from a mass spectrometry lab. Follow <path to this file>, section <A or B>.
   Read only; edit nothing. Return the output format exactly. Support any scientific claim
   with a PubMed verified reference or mark it as expert judgement."
 - Save each review as `EXPERT_REVIEW_plan.md` and `EXPERT_REVIEW_report.md` in the output
@@ -29,7 +29,7 @@ One page, before any model is run: aim (PI's words or "not stated"); species and
 type; acquisition (DDA or DIA) and software with the evidence; experiment type (total
 proteome group comparison, or interaction: IP, AP-MS, BioID, TurboID); samples, subjects,
 groups and n per group; replicate type; batches and their overlap with groups; quantity
-used and normalization; feature rule and empty value handling (with the facility imputation rule); every comparison and its model; covariates; enrichment plan and background;
+used and normalization; feature rule and empty value handling (with the lab imputation rule); every comparison and its model; covariates; enrichment plan and background;
 figure list; clinical variables available and the analyses planned for them; the machine
 learning decision with its reason; what cannot be answered with this design.
 
@@ -47,7 +47,7 @@ Check and answer each point.
      disclosed as under validation with the unmodified count shown; analysis depth
      proportionate for a single bait pilot.
    - DIA total proteome: group models on protein quantities; experiment wide protein FDR
-     and software normalization recorded; pooled QC CVs; imputation only under the facility's
+     and software normalization recorded; pooled QC CVs; imputation only under the lab's
      large DIA rule and labelled.
    - DDA total proteome: intensities for group tests, counts never used as intensities,
      match between runs recorded, no imputation in small data sets, detection analysis for
@@ -57,7 +57,7 @@ Check and answer each point.
 3. **Comparisons answer the aim.** Primary comparison named; secondary ones justified;
    nothing important left out; no comparison the design cannot support. When a normal
    or control group exists, every other group is compared with it and the named group
-   against normal is primary (facility standing rule).
+   against normal is primary (lab standing rule).
 4. **Confounding.** Batch against group table; covariates (sex, age, depth, sample
    composition markers) in the model where they track the outcome; stop inference when
    batch and group are fully confounded.
@@ -106,10 +106,10 @@ Figures to request: Kaplan Meier plot with numbers at risk, forest plot of hazar
 ROC curves for shortlisted proteins, box or dot plots by clinical group, cohort table.
 
 ## D. When machine learning is warranted
-A large study here means more than 20 samples with clearly annotated groups (the facility profile's
+A large study here means more than 20 samples with clearly annotated groups (the lab profile's
 definition). Size alone does not justify a model.
 - **Use it when** the study is large, the aim is classification (tumour or disease
-  subtype classification included), a biomarker panel or prediction, and each class has at least about 10 samples (default; set it in the facility profile).
+  subtype classification included), a biomarker panel or prediction, and each class has at least about 10 samples (default; set it in the lab profile).
 - **Do not use it** for interaction experiments, for 20 samples or fewer, when batch
   and group are confounded, or when the aim is only to list differences.
 - **How.** Random forest and elastic net logistic regression side by side. Nested,
@@ -128,13 +128,13 @@ definition). Size alone does not justify a model.
   Figures: ROC curve with the permutation band, feature stability plot.
 Verify these references again in PubMed in the session before citing them in a report.
 
-## Facility standing rules (the expert must not recommend against them)
+## Lab standing rules (the expert must not recommend against them)
 No imputation in small DDA, knockout or BioID data; impute only in large DIA data. The
 missing value baseline inside SAINTexpress-int is a model setting, not imputation of the
 data, and is disclosed in Methods.
 Positives only in summaries and Conclusions; caveats in Standing Limitations. No invented
 aims, labels, numbers or citations. Group codes as supplied. Reports go to the analyst, then
-the facility director, before the PI.
+the lab director, before the PI.
 
 ## Output format (both reviews)
 ```
@@ -153,7 +153,7 @@ STOP means the design cannot support the analysis (for example unmatched control
 full confounding) and the user must decide.
 
 ## The builder's response
-- Apply every MUST, or decline it with evidence from the data or one of the facility's standing
+- Apply every MUST, or decline it with evidence from the data or one of the lab's standing
   rules, and record the reason. Apply SHOULD items that serve the aim.
 - After a REVISE, send the revised plan or report back once. At most two rounds per
   review; whatever is still open goes to ASSUMPTIONS_AND_OPEN_QUESTIONS.md under "Expert

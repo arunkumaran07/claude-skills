@@ -1,14 +1,14 @@
-"""Parse a facility Material and Methods form (.docx) into fields.
+"""Parse a lab Material and Methods form (.docx) into fields.
 
 Usage: python3 -I parse_mm_form.py <form.docx> [--json out.json]
 
-Many core facilities collect methods on a Word form: a table of two columns
+Many labs collect methods on a Word form: a table of two columns
 (field | value) with rows such as Sample Name(s), Date, Investigator Name, PI/Company
 Name, Acknowledgment, preparation steps (Lysis, Reduction, Alkylation, Digestion,
 Desalting ...), Mass spectrometer, Liquid chromatography system, Chromatography, Buffers,
 software, database and Search Parameters. Some templates list every instrument, LC
-system and column the facility owns below the table as OPTIONS; those lists say what the
-facility owns, not what was used for this project, and are reported separately as
+system and column the lab owns below the table as OPTIONS; those lists say what the
+lab owns, not what was used for this project, and are reported separately as
 "template_options".
 
 Prints every field in table order, then the fields the report needs, the empty fields,

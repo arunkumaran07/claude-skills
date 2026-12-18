@@ -33,7 +33,7 @@ DDA; ask if unclear). Write the mode in Methods and Table 1.
 - Consider a stricter feature rule for DDA group comparisons (at least 70% per group is
   the default; never lower it to rescue proteins) and always run the detection analysis
   (section 6) for proteins outside the tested set.
-- Imputation (facility rule): impute only in large DIA data sets. Never impute small DDA
+- Imputation (lab rule): impute only in large DIA data sets. Never impute small DDA
   data sets, especially knockout (KO) and BioID experiments: tests use measured values,
   PCA and clustering use proteins measured in every sample, and proteins missing from
   one group go to the detection analysis (section 6). Say in Methods that nothing was
@@ -76,7 +76,7 @@ on proteins detected in all samples. State it in Methods; never normalize silent
 | Multiple tissues from the same animals | per tissue models; cross tissue concordance of log2FC | the multi-omics integration is a separate project |
 | Bait pulldown versus matched control (IP, AP-MS, BioID, TurboID) | SAINTexpress on spectral counts and on intensities (confident with both = high confidence), with control subtraction (bait minus highest control) and tiers; one sided limma on proteins measured in both when SAINTexpress cannot run; no imputation | database check, batch table, with and without batch correction, small study rules: `interaction_proteomics.md` section 8 |
 
-**Normal or control group (facility standing rule).** Whenever the study holds a normal
+**Normal or control group (lab standing rule).** Whenever the study holds a normal
 group (healthy or unaffected tissue, healthy donors, wild type, untreated, vehicle),
 every other group is compared with it, and the comparison of the group the project is
 named for against the normal group is the primary comparison unless the user or the PI names
@@ -104,7 +104,7 @@ overlapping sets.
 
 ## 8. Machine learning (large studies only, exploratory)
 Considered only when the study has more than 20 samples with clearly annotated groups
-(the facility profile's definition of a large study) and the aim is classification, a biomarker panel or
+(the lab profile's definition of a large study) and the aim is classification, a biomarker panel or
 prediction. Classification of tumour subtypes (or other disease subtypes) in such a
 cohort is a standard use: random forest, with elastic net beside it. Never for
 interaction experiments, 20 samples or fewer, or confounded designs. Nested, repeated,
@@ -114,7 +114,7 @@ classes, AUC with CI and balanced accuracy, class imbalance stated. Full rules a
 references: `expert_review.md` section D. The expert reviewer confirms the decision
 either way.
 - Random forest needs a complete matrix: use the proteins measured in every included
-  sample, or apply the large DIA imputation rule of the facility profile inside the training folds only and
+  sample, or apply the large DIA imputation rule of the lab profile inside the training folds only and
   say which.
 - A class that sits mostly in its own acquisition batch cannot be told apart from the
   batch by any classifier. Report its performance with that statement, add a model on
