@@ -22,14 +22,14 @@ supervision sentence are always present, word for word.
 
 **Summary of Findings**: one paragraph, positive findings only, numbers inline: what was
 measured and how, samples and subjects per group, protein groups detected and tested,
-depth, the strongest results (number of proteins passing FDR, top proteins with fold
-changes, time course, enrichment), and a closing sentence naming the additional analyses.
+depth, the strongest results (number of proteins that differed significantly, top proteins
+with fold changes in words such as "3 fold higher", time course, enrichment), and a closing sentence naming the additional analyses.
 
 Interaction experiments (IP, AP-MS, BioID, TurboID): the Summary names the baits, the
 controls, the number of high confidence interactors per bait (confident with both SAINT
 inputs; Tier 1 plus Tier 2 on the limma route) and the candidates confident with one
 input, the top interactors ordered by abundance in the bait samples, and the top enriched
-pathways or terms (q < 0.05). Highlight order: `interaction_proteomics.md` section 8e. Use the interaction footer from `interaction_proteomics.md` section 7.
+pathways or terms. No P, q, FDR or test names on the cover (`plain_language_guide.md`). Highlight order: `interaction_proteomics.md` section 8e. Use the interaction footer from `interaction_proteomics.md` section 7.
 
 Bottom, after `\vfill`, a rule and three bold centred lines:
 - `Materials & Analytes: <n> <matrix> samples | <n> <subjects> | <n> protein groups (<n> tested)`
