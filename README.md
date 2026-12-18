@@ -1,7 +1,7 @@
 # Claude skills for omics core facilities
 
 Two skills that teach Claude to turn a project folder of mass spectrometry results into a
-client report: an R script that regenerates everything, figures, a PDF report and a
+comprehensive report that can be adopted for a manuscript draft: an R script that regenerates everything, figures, a PDF report and a
 results workbook, with an expert style review and a numeric audit before handover.
 
 | Skill | Use it for |
