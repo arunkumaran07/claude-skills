@@ -60,7 +60,9 @@
       for a prey without a control intensity.
 - [ ] SAINTexpress: class counts (both inputs, intensities only, spectral counts only)
       recomputed in Python from the SAINT output files at the stated BFDR and equal to
-      the text, Table 1 and the workbook; threshold stated; scored set = feature rule.
+      the text, Table 1 and the workbook; threshold stated; scored set = the
+      proteins that passed the identification filters (the feature rule applies to the
+      control subtraction and tiers only).
 - [ ] Batches: batch against condition table shown; correction applied only when
       balanced; counts with and without correction reported for each input; preys
       confident only after correction flagged; spectral count preys with fewer than 5

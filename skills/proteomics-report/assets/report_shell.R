@@ -137,9 +137,13 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
 ")
   rmd_path <- file.path(build_dir, "report.Rmd")
   writeLines(c(yaml, cover_rmd(cover), body), rmd_path, useBytes = TRUE)
-  rmarkdown::render(rmd_path, output_file = out_file, output_dir = out_dir,
-                    intermediates_dir = build_dir, knit_root_dir = build_dir,
-                    envir = envir, quiet = TRUE, encoding = "UTF-8")
+  # build beside the copied figures, then copy the PDF: recent rmarkdown versions run
+  # LaTeX in output_dir, where the figures would not be found
+  rmarkdown::render(rmd_path, output_file = out_file, output_dir = build_dir,
+                    knit_root_dir = build_dir, envir = envir, quiet = TRUE, encoding = "UTF-8")
+  stopifnot(file.copy(file.path(build_dir, out_file), file.path(out_dir, out_file), overwrite = TRUE))
+  tex <- file.path(build_dir, sub("\\.pdf$", ".tex", out_file))
+  if (keep_tex && file.exists(tex)) file.copy(tex, out_dir, overwrite = TRUE)
   invisible(file.path(out_dir, out_file))
 }
 
@@ -148,6 +152,11 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
 report_table <- function(df, caption, short = NULL, align = NULL, longtable = FALSE,
                         size = 9, ...) {
   rownames(df) <- NULL
+  # special characters: kableExtra never escapes the short caption (list of tables), and
+  # versions before 1.4.1 (the Ubuntu package) do not escape the caption either
+  esc <- function(z) if (is.null(z)) z else gsub("(?<!\\\\)([%&#_$])", "\\\\\\1", z, perl = TRUE)
+  short <- esc(short)
+  if (packageVersion("kableExtra") < "1.4.1") caption <- esc(caption)
   kableExtra::kbl(df, format = "latex", booktabs = TRUE, caption = caption,
                   caption.short = if (is.null(short)) "" else short, align = align,
                   longtable = longtable, linesep = "", escape = TRUE, row.names = FALSE, ...) |>

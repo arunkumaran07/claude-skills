@@ -30,6 +30,9 @@ META_LABELS = {"condition_label", "condition", "group", "timepoint", "time", "re
                "tissue", "run order", "runorder"}
 # quantity families: (label, regex on column name, kind); order = default preference
 QUANT_FAMILIES = [
+    # Spectronaut pivot: "[1] Sample.raw.PG.Quantity"
+    ("PG.Quantity", r"^(?:\[\d+\]\s*)?(.+?)(?:\.(?:raw|d|wiff2?|htrms))?\.PG\.Quantity$", "intensity"),
+    ("PG.Log2Quantity", r"^(?:\[\d+\]\s*)?(.+?)(?:\.(?:raw|d|wiff2?|htrms))?\.PG\.Log2Quantity$", "intensity"),
     ("LFQ intensity",            r"^LFQ intensity\s+(.+)$",                   "intensity"),
     ("MaxLFQ Intensity",         r"^(.+?)\s+MaxLFQ Intensity$",               "intensity"),
     ("Abundances (Normalized)",  r"^Abundances? \(Normali[sz]ed\):\s*(.+)$",  "intensity"),
@@ -48,6 +51,9 @@ QUANT_FAMILIES = [
 ]
 CONTROL_TOKENS = r"(?i)(beads?|igg|isotype|mock|empty|\bev\b|_ev_|gfp[_ -]?only|bira[_ -]?only|ligase[_ -]?only|untransfected|parental|no[_ -]?biotin|no[_ -]?bait|ctrl|control|neg)"
 BAIT_TOKENS = r"(?i)(\bip\b|_ip_|^ip|coip|co-ip|pulldown|pull-down|flag|\bha\b|_ha_|strep|gfp|bioid|bira|turbo|miniturbo|apex|biotin|bait|_oe_|_oe$|\boe\b|overexpress)"
+
+# numeric annotation columns that are not samples (Spectronaut PG.*, DIA-NN pg_matrix)
+NOT_SAMPLES = r"^(PG\..*|N\.Sequences|N\.Proteotypic\.Sequences|Proteotypic|Global\.\w+\.Q\.Value|Lib\.\w+\.Q\.Value)$"
 
 ID_CANDIDATES = ["PG.Genes", "Genes", "Gene", "Gene names", "Gene.names", "GeneName",
                  "PG.ProteinGroups", "Protein.Group", "Protein.Ids", "Protein IDs",
@@ -128,6 +134,7 @@ def main():
     frac_num = num.notna().mean()
     nonnull = prot.notna().mean()
     sample_cols = [c for c in prot.columns if c not in id_cols and not str(c).startswith("Found in") and
+                   not re.match(NOT_SAMPLES, str(c)) and
                    (frac_num[c] > 0.05 or (nonnull[c] > 0 and frac_num[c] / max(nonnull[c], 1e-9) > 0.95))
                    and c != prot.columns[0]]
     if any(k.endswith("(PD3)") for k in fams):
@@ -165,7 +172,12 @@ def main():
         fam_cols = [c for c in fams[chosen][0] if c in prot.columns]
         bare = {c: re.match(rx, c).group(1).strip() for c in fam_cols}   # sample name only
         if fmap:
-            bare = {c: fmap.get(v, v) for c, v in bare.items()}
+            named = {c: fmap.get(v, v) for c, v in bare.items()}
+            twice = {n for n, k in collections.Counter(named.values()).items() if k > 1}
+            if twice:
+                print(f"WARNING: several files share a sample name {sorted(twice)[:6]}: the F-number is added; "
+                      "check whether they are replicates or injections of one sample.")
+            bare = {c: f"{n} {bare[c]}" if n in twice else n for c, n in named.items()}
         num = num[fam_cols].rename(columns=bare)
         sample_cols = [bare[c] for c in fam_cols]
     X = num[sample_cols]
