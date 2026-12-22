@@ -89,7 +89,13 @@ def main():
             print("NOTE: no 'Found in Sample' columns in the proteins file; counts not masked")
     fmap = sample_map(os.path.dirname(os.path.abspath(a.psms)))
     if fmap:
-        m = m.rename(columns=fmap); print(f"Columns renamed with sample identifiers ({len(fmap)} files)")
+        names = [fmap.get(c, c) for c in m.columns]
+        twice = {n for n in names if names.count(n) > 1}
+        if twice:
+            print(f"WARNING: several files share a sample name {sorted(twice)[:6]}: the File ID is added; "
+                  "check whether they are replicates or injections of one sample.")
+        m.columns = [f"{n} {c}" if n in twice else n for n, c in zip(names, m.columns)]
+        print(f"Columns renamed with sample identifiers ({len(fmap)} files)")
     else:
         print("WARNING: no StudyInformation/InputFiles export found; columns are File IDs")
     m.index.name = "Accession"

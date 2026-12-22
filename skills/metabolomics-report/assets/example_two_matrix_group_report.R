@@ -835,8 +835,10 @@ kb(tab_app_liver, "Liver homogenate concentrations (\\textmu{}M) for each sample
 rmd_path <- file.path(build_dir, "report.Rmd")
 writeLines(rmd, rmd_path, useBytes = TRUE)
 
-render(rmd_path, output_file = report_file, output_dir = out_dir,
-       intermediates_dir = build_dir, knit_root_dir = build_dir,
-       envir = environment(), quiet = TRUE, encoding = "UTF-8")
+# build beside the copied figures, then copy the PDF: recent rmarkdown versions run
+# LaTeX in output_dir, where the figures would not be found
+render(rmd_path, output_file = report_file, output_dir = build_dir,
+       knit_root_dir = build_dir, envir = environment(), quiet = TRUE, encoding = "UTF-8")
+stopifnot(file.copy(file.path(build_dir, report_file), file.path(out_dir, report_file), overwrite = TRUE))
 
 cat("Report written to", file.path(out_dir, report_file), "\n")

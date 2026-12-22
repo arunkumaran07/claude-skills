@@ -10,7 +10,8 @@ Options:
 
 Computes per matrix x feature: n, median, min, max, geometric mean; one way ANOVA on
 log2 values; Kruskal Wallis on raw values; BH across features within each matrix;
-Tukey HSD on log2 values (fold change = 2^difference, group1 over group2);
+Tukey HSD on log2 values (contrast "X vs Y": fold change = X over Y, where Y comes first in
+--groups, or in alphabetical order without --groups);
 Spearman (asymptotic p) with BH across features.
 Compare the CSVs with the R results workbook; differences should be rounding only.
 """
@@ -19,6 +20,17 @@ import numpy as np, pandas as pd
 from scipy import stats
 from statsmodels.stats.multicomp import pairwise_tukeyhsd
 from statsmodels.stats.multitest import multipletests
+
+def bh(p, names, what):
+    """BH over the P values that exist. A feature without one (for example constant values)
+    keeps an empty q and is named, instead of emptying the q of every other feature."""
+    p = pd.to_numeric(pd.Series(np.asarray(p, float))); ok = p.notna().to_numpy(); q = np.full(len(p), np.nan)
+    if ok.any():
+        q[ok] = multipletests(p[ok], method="fdr_bh")[1]
+    if (~ok).any():
+        print(f"NOTE {what}: no P value for {list(np.asarray(names)[~ok])}; left out of the adjustment")
+    return q
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -61,15 +73,17 @@ def main():
                     [(t.groupsunique[i], t.groupsunique[j])
                      for i in range(len(t.groupsunique)) for j in range(i + 1, len(t.groupsunique))],
                     t.meandiffs, t.confint[:, 0], t.confint[:, 1], t.pvalues):
-                # statsmodels difference is g2 minus g1; report group2 over group1
+                # statsmodels difference is g2 minus g1, alphabetical; orient by the order of --groups
+                if groups.index(g2) < groups.index(g1):
+                    g1, g2, diff, lo, hi = g2, g1, -diff, -hi, -lo
                 tk_rows.append(dict(matrix=m, feature=f, contrast=f"{g2} vs {g1}",
                                     log2FC=diff, FC=2 ** diff, lwr=2 ** lo, upr=2 ** hi,
                                     p_tukey=p))
     omni = pd.DataFrame(omni)
     for m in omni.matrix.unique():
         s = omni.matrix == m
-        omni.loc[s, "q_anova"] = multipletests(omni.p_anova[s], method="fdr_bh")[1]
-        omni.loc[s, "q_kw"] = multipletests(omni.p_kw[s], method="fdr_bh")[1]
+        omni.loc[s, "q_anova"] = bh(omni.p_anova[s], omni.feature[s], f"{m} ANOVA")
+        omni.loc[s, "q_kw"] = bh(omni.p_kw[s], omni.feature[s], f"{m} Kruskal Wallis")
     pd.DataFrame(summ).to_csv(os.path.join(a.out, "summary.csv"), index=False)
     omni.to_csv(os.path.join(a.out, "omnibus.csv"), index=False)
     pd.DataFrame(tk_rows).to_csv(os.path.join(a.out, "tukey.csv"), index=False)
@@ -89,7 +103,7 @@ def main():
             if len(w) >= 4:
                 rho, p = stats.spearmanr(w[mats[0]], w[mats[1]])
                 rows.append(dict(feature=f, n=len(w), rho=rho, p=p))
-        sp = pd.DataFrame(rows); sp["q"] = multipletests(sp.p, method="fdr_bh")[1]
+        sp = pd.DataFrame(rows); sp["q"] = bh(sp.p, sp.feature, "Spearman") if len(sp) else []
         sp.to_csv(os.path.join(a.out, "spearman.csv"), index=False)
         print("\nSpearman:\n", sp.round(5).to_string(index=False))
 

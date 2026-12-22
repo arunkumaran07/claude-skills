@@ -94,10 +94,13 @@ JARGON_I = [r"\blog\s?2\b", r"\blog2FC\b", r"\bFDR\b", r"false discovery",
             r"cross[\s-]validat\w*", r"\bAUC\b", r"\bROC\b", r"balanced accuracy",
             r"elastic net", r"random forest", r"\bt-?SNE\b", r"\bPCA\b",
             r"principal component", r"confidence interval", r"coefficient of variation",
-            r"standard deviation", r"regression", r"covariate", r"mixed model",
-            r"\bBFDR\b", r"\bSAINT\w*", r"\bORA\b", r"hypergeometric", r"z[\s-]score",
+            r"standard deviation",
+            r"(?:linear|logistic|Cox|ridge|lasso|Poisson) regression|regression (?:model|analys[ie]s|coefficient)",
+            r"\blog(?:arithmic)?\s?FC\b|\blog fold[\s-]change", r"\bWald\b", r"Fisher'?s? exact", r"\bWelch",
+            r"covariate", r"mixed model",
+            r"\bBFDR\b", r"\bORA\b", r"hypergeometric", r"z[\s-]score",
             r"variance", r"\bnominal\b"]
-JARGON_CS = [r"\bSD\b", r"\bCV\b", r"\bCI\b", r"\bSEM\b"]
+JARGON_CS = [r"\bSAINT\w*", r"\bSD\b", r"\bCV\b", r"\bCI\b", r"\bSEM\b"]
 
 
 def segment(text, start, end=None, words=None):
@@ -143,6 +146,8 @@ def same(a, b, tol):
         return str(a) == str(b)
     if a == b:
         return True
+    if a.is_integer() and b.is_integer():      # counts match exactly, also when written as 16139.0
+        return False
     return abs(a - b) <= tol * max(abs(a), abs(b))
 
 
@@ -209,14 +214,15 @@ def main():
 
     # 2. Required wording ------------------------------------------------------------
     if pdf is None or not pdf.is_file():
-        text, page1 = "", ""
+        text, page1, raw_text = "", "", ""
     else:
         try:
             pages = pdf_pages(pdf)
         except Exception as e:  # noqa: BLE001
             print(f"GATE ERROR: cannot read {pdf}: {e}", file=sys.stderr)
             return 2
-        text = norm("\n".join(pages))
+        raw_text = "\n".join(pages)
+        text = norm(raw_text)
         page1 = norm(pages[0])
     prof = profile_sentences(a.lab_profile)
     for key in PROFILE_FIELDS:
@@ -279,8 +285,14 @@ def main():
     kp = segment(text, "Key Points", "Plain Language Summary")
     pls = (segment(text, "Plain Language Summary", "Limits of this study are listed")
            or segment(text, "Plain Language Summary", words=170))
+    # Headings stand alone on their line. A mention inside a sentence or an appendix must not
+    # move the end of the Conclusions section.
     concl = ""
-    last_sl = text.rfind("Standing Limitations")
+    heads = [m for m in re.finditer(r"(?m)^[ \t\f]*(?:\d+[ \t]+)?(Conclusions|Standing Limitations)[ \t]*$", raw_text)]
+    for h1, h2 in zip(heads, heads[1:]):
+        if h1.group(1) == "Conclusions" and h2.group(1) == "Standing Limitations":
+            concl = norm(raw_text[h1.end():h2.start()])
+    last_sl = -1 if concl else text.rfind("Standing Limitations")
     if last_sl > 0:
         k = text.rfind("Conclusions", 0, last_sl)
         concl = text[k + len("Conclusions"):last_sl] if k >= 0 else ""

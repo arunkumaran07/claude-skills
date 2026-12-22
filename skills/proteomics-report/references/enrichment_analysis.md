@@ -19,6 +19,11 @@ proteins (Timmons et al. 2015, PMID 26346307).
   feature rule).
 - Interaction experiment: background = every protein assessed for that bait (baits and
   matched controls together, after the feature rule), not only the bait samples.
+
+clusterProfiler counts only proteins that are annotated in the database, in the list and in the
+background alike; state that background size. Leave its option `enrichment_force_universe`
+off: in version 4.18.4 it enlarged the background but kept the list at its annotated
+proteins, which made P values far too small (seen in a test on public data).
 State the background size in Methods and in each figure legend.
 
 ## 2. Identifiers
