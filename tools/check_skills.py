@@ -13,6 +13,7 @@
 Exit code 0 when everything passes, 1 otherwise. Run locally with
 `python3 tools/check_skills.py`.
 """
+import hashlib
 import py_compile
 import re
 import sys
@@ -25,11 +26,15 @@ PACKAGES = ROOT / "packages"
 
 # Names that must never appear in the shared skills. Matching ignores case.
 PRIVATE = [
-    r"\bSPARC\b", r"\bArun\b", r"Anguraj", r"Vadivel", r"\bMoran\b", r"SickKids",
+    r"\bArun\b", r"Anguraj", r"Vadivel", r"\bMoran\b", r"SickKids",
     r"Hospital for Sick Children", r"Lilia", r"\bBaev\b", r"Craig Simpson",
     r"Reynaud", r"Rosa Da Silva", r"\b[CDE]:\\", r"ForReport", r"ProteomicsNode",
     r"MetabolomicsNode",
 ]
+# Words that must not appear even in this list: sha256 of the lower case word.
+PRIVATE_HASHES = {
+    "3f1bab7b394abf387772df6f8f8d73cebafb67048afcda7a157107601ee1e3fc",
+}
 TEXT_SUFFIXES = {".md", ".py", ".R", ".r", ".txt", ".yml", ".yaml", ".json", ".csv",
                  ".tsv", ".cff", ""}
 REF = re.compile(r"`?((?:references|scripts|assets)/[A-Za-z0-9_.\-/]+\.[A-Za-z0-9]+)`?")
@@ -54,6 +59,10 @@ def front_matter(text):
 
 
 def scan_private(name, text):
+    for m in re.finditer(r"[A-Za-z0-9]+", text):
+        if hashlib.sha256(m.group(0).lower().encode()).hexdigest() in PRIVATE_HASHES:
+            line = text.count("\n", 0, m.start()) + 1
+            fail(f"private word (hashed list) in {name} line {line}")
     for pat in PRIVATE:
         for m in re.finditer(pat, text, re.I):
             line = text.count("\n", 0, m.start()) + 1
